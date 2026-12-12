@@ -1,125 +1,379 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>thoughts out loud</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yelp-it — A little space for big feelings</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css?v=4">
 </head>
+
 <body>
 
-  <!-- NAVBAR -->
+  <!-- NAVIGATION -->
   <nav class="navbar">
-    <div class="logo">
-      Yelp <div class="logo-dot"></div>
+
+    <a class="logo" href="#hero">Yelp-it<span>•</span></a>
+
+    <div class="nav-links">
+      <a href="#hero">EXPLORE</a>
+      <i></i>
+      <a href="#journal">JOURNAL</a>
+      <i></i>
+      <a href="#feed">ALL THOUGHTS</a>
     </div>
+
+    <div class="nav-coordinates">
+      36° 24′ N · 25° 27′ E
+    </div>
+
+    <div class="nav-note">
+      A LITTLE SPACE FOR BIG FEELINGS
+    </div>
+
     <div class="nav-right" id="navRight">
-      <button class="btn btn-ghost" onclick="showModal('loginModal')">Log in</button>
-      <button class="btn btn-primary" onclick="showModal('signupModal')">Sign up</button>
+      <button class="nav-login" onclick="showModal('loginModal')">
+        Log in
+      </button>
+
+      <button class="nav-signup" onclick="showModal('signupModal')">
+        Create account
+      </button>
     </div>
+
     <div class="nav-user hidden" id="navUser">
       <span id="navEmail"></span>
-      <button class="btn btn-ghost" onclick="logout()">Log out</button>
-      <button class="btn btn-danger" onclick="confirmDeleteAccount()">Delete account</button>
+
+      <button class="nav-login" onclick="logout()">
+        Log out
+      </button>
+
+      <button class="nav-signup" onclick="confirmDeleteAccount()">
+        Delete account
+      </button>
     </div>
+
   </nav>
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="hero-beam"></div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        Anonymous thoughts
-      </div>
-      <h1>Say what's on<br><em>your mind.</em></h1>
-      <p>No names. No judgment. Just raw, honest thoughts from everyone. Here you can speak</p>
-      <div class="hero-actions">
-        <!-- The spotlight button — matches reference image -->
-        <button class="btn-spotlight" onclick="showModal('signupModal')" id="heroSignupBtn">
-          <span class="spotlight-left">
-            <span>+</span> Create
-          </span>
-          <span class="spotlight-divider"></span>
-          <span class="spotlight-right">your account</span>
-        </button>
-        <button class="btn btn-ghost" onclick="scrollToFeed()">Read thoughts ↓</button>
-      </div>
-    </div>
-  </header>
 
-  <!-- POST BOX (shown when logged in) -->
-  <section class="post-section hidden" id="postSection">
-    <div class="post-card">
-      <textarea id="thoughtInput" placeholder="What's on your mind?" maxlength="500"></textarea>
-      <div class="post-footer">
-        <input type="text" id="penName" placeholder="Pen name (optional)" maxlength="40"/>
-        <button class="btn btn-primary" onclick="postThought()">Post thought</button>
-      </div>
-      <div id="postError" class="error-msg hidden"></div>
-    </div>
-  </section>
+  <main>
 
-  <!-- FEED -->
-  <main class="feed" id="feed">
-    <div class="feed-header">
-      <h2>All thoughts</h2>
-      <span id="thoughtCount" class="count-badge"></span>
-    </div>
-    <div id="thoughtsList">
-      <div class="loading">Loading thoughts…</div>
-    </div>
+    <!-- HERO SECTION -->
+    <header class="hero" id="hero">
+
+      <div class="hero-content">
+
+        <!-- LEFT CONTENT -->
+        <section class="hero-copy">
+
+          <div class="hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            AN ANONYMOUS THOUGHT SPACE
+          </div>
+
+          <h1>
+            SAY WHAT'S<br>
+            <span class="blue-word">ON</span> YOUR<br>
+            MIND<span class="period">.</span>
+          </h1>
+
+          <p class="hero-description">
+            Some thoughts are too loud to keep inside.
+            <br>
+            Leave them here. No names, no judgment —
+            <br>
+            just you, being real.
+          </p>
+
+          <div class="scribble-underline"></div>
+
+          <div class="hero-actions">
+
+            <button
+              class="hero-create"
+              onclick="showModal('signupModal')"
+              id="heroSignupBtn">
+
+              CREATE YOUR ACCOUNT
+              <span>↗</span>
+
+            </button>
+
+            <button class="hero-read" onclick="scrollToFeed()">
+              READ THOUGHTS <span>↓</span>
+            </button>
+
+          </div>
+
+          <div class="hero-footnote">
+            <span>01</span>
+            THINK · FEEL · LET IT OUT
+          </div>
+
+        </section>
+
+
+        <!-- RIGHT ILLUSTRATION -->
+        <section class="hero-art">
+
+          <div class="art-coordinate">
+            36° 24′ N · 25° 27′ E
+          </div>
+
+          <img
+            class="sketch-scene"
+            src="./yelp-it-santorini-illustration.png"
+            alt="Hand drawn seaside illustration"
+          >
+
+          <div class="art-note-top">
+            A place to<br>
+            let it out <span>↙</span>
+          </div>
+
+          <div class="art-note-bottom">
+
+            <span class="note-number">
+              01 — A NOTE TO SELF
+            </span>
+
+            <span class="note-script">
+              you can let it go.
+            </span>
+
+            <span class="note-heart">♡</span>
+
+          </div>
+
+          <span class="art-cross">✳</span>
+
+        </section>
+
+      </div>
+
+
+      <div class="hero-bottomline">
+        <span>THINK / FEEL / SHARE / REPEAT</span>
+        <span>YELP-IT © 2026</span>
+      </div>
+
+    </header>
+
+
+    <!-- CREATE THOUGHT -->
+    <section class="post-section hidden" id="postSection">
+
+      <div class="section-kicker">
+        YOUR PRIVATE LITTLE CORNER
+      </div>
+
+      <div class="post-card">
+
+        <textarea
+          id="thoughtInput"
+          placeholder="What's on your mind?"
+          maxlength="500">
+        </textarea>
+
+        <div class="post-footer">
+
+          <input
+            type="text"
+            id="penName"
+            placeholder="Pen name (optional)"
+            maxlength="40"
+          >
+
+          <button class="btn-primary" onclick="postThought()">
+            Post thought ↗
+          </button>
+
+        </div>
+
+        <div id="postError" class="error-msg hidden"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- THOUGHTS FEED -->
+    <section class="feed" id="feed">
+
+      <div class="feed-header">
+
+        <div>
+          <div class="section-kicker">
+            THE COMMUNITY JOURNAL
+          </div>
+
+          <h2>All thoughts<span>.</span></h2>
+        </div>
+
+        <span id="thoughtCount" class="count-badge"></span>
+
+      </div>
+
+      <div id="thoughtsList">
+        <div class="loading">Loading thoughts…</div>
+      </div>
+
+    </section>
+
   </main>
+
 
   <!-- LOGIN MODAL -->
   <div class="modal-overlay hidden" id="loginModal">
+
     <div class="modal">
-      <button class="modal-close" onclick="hideModal('loginModal')">✕</button>
-      <h2>Welcome back</h2>
-      <input type="email" id="loginEmail" placeholder="Email" />
-      <input type="password" id="loginPassword" placeholder="Password" />
+
+      <button class="modal-close" onclick="hideModal('loginModal')">
+        ✕
+      </button>
+
+      <div class="section-kicker">
+        GOOD TO HAVE YOU BACK
+      </div>
+
+      <h2>Welcome back.</h2>
+
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Email"
+        autocomplete="email"
+      >
+
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Password"
+        autocomplete="current-password"
+      >
+
       <div id="loginError" class="error-msg hidden"></div>
-      <button class="btn btn-primary full" onclick="login()">Log in</button>
-      <p class="switch-auth">No account? <a onclick="switchModal('loginModal','signupModal')">Sign up</a></p>
+
+      <button class="btn-primary full" onclick="login()">
+        Log in ↗
+      </button>
+
+      <p class="switch-auth">
+        No account?
+        <a onclick="switchModal('loginModal','signupModal')">
+          Create one
+        </a>
+      </p>
+
     </div>
+
   </div>
+
 
   <!-- SIGNUP MODAL -->
   <div class="modal-overlay hidden" id="signupModal">
+
     <div class="modal">
-      <button class="modal-close" onclick="hideModal('signupModal')">✕</button>
-      <h2>Join Yelp</h2>
-      <input type="email" id="signupEmail" placeholder="Email" />
-      <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" />
+
+      <button class="modal-close" onclick="hideModal('signupModal')">
+        ✕
+      </button>
+
+      <div class="section-kicker">
+        YOUR THOUGHTS HAVE A PLACE
+      </div>
+
+      <h2>Join the journal.</h2>
+
+      <input
+        type="email"
+        id="signupEmail"
+        placeholder="Email"
+        autocomplete="email"
+      >
+
+      <input
+        type="password"
+        id="signupPassword"
+        placeholder="Password (min 6 chars)"
+        autocomplete="new-password"
+      >
+
       <div id="signupError" class="error-msg hidden"></div>
-      <button class="btn btn-primary full" onclick="signup()">Create account</button>
-      <p class="switch-auth">Have an account? <a onclick="switchModal('signupModal','loginModal')">Log in</a></p>
+
+      <button class="btn-primary full" onclick="signup()">
+        Create account ↗
+      </button>
+
+      <p class="switch-auth">
+        Have an account?
+        <a onclick="switchModal('signupModal','loginModal')">
+          Log in
+        </a>
+      </p>
+
     </div>
+
   </div>
 
-  <!-- CONFIRM DELETE MODAL -->
+
+  <!-- DELETE ACCOUNT MODAL -->
   <div class="modal-overlay hidden" id="deleteModal">
+
     <div class="modal">
-      <button class="modal-close" onclick="hideModal('deleteModal')">✕</button>
+
+      <button class="modal-close" onclick="hideModal('deleteModal')">
+        ✕
+      </button>
+
+      <div class="section-kicker">
+        ONE LAST CHECK
+      </div>
+
       <h2>Delete account?</h2>
-      <p class="confirm-text">This permanently deletes your account and all your thoughts. This cannot be undone.</p>
+
+      <p class="confirm-text">
+        This permanently deletes your account and all your thoughts.
+        This cannot be undone.
+      </p>
+
       <div id="deleteError" class="error-msg hidden"></div>
-      <button class="btn btn-danger full" onclick="deleteAccount()">Yes, delete everything</button>
-      <button class="btn btn-ghost full" onclick="hideModal('deleteModal')">Cancel</button>
+
+      <button class="btn-danger full" onclick="deleteAccount()">
+        Yes, delete everything
+      </button>
+
+      <button class="btn-secondary full" onclick="hideModal('deleteModal')">
+        Keep my account
+      </button>
+
     </div>
+
   </div>
 
-  <!-- TOAST -->
+
   <div class="toast hidden" id="toast"></div>
 
+
+  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+
+  <!-- YOUR EXISTING JAVASCRIPT -->
+  <script src="./app.js"></script>
+
   <script>
     function scrollToFeed() {
-      document.getElementById('feed').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('feed').scrollIntoView({
+        behavior: 'smooth'
+      });
     }
   </script>
+
 </body>
 </html>
